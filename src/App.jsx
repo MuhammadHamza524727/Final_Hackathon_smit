@@ -1,0 +1,134 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+// import MenuPage from "./pages/MenuPage";
+// import Aboutpage from "./pages/Aboutpage";
+// import ReservationPage from "./pages/ReservationPage";
+import "aos/dist/aos.css"
+import { useEffect, useState } from "react";
+// import AOS from "aos"
+import Loginpage from "./pages/Loginpage";
+import Signuppage from "./pages/Signuppage";
+// import AdminPage from "./pages/admin/AdminPage";
+// import ReservationListPage from "./pages/admin/reservationListPage";
+// import DashboardPage from "./pages/admin/DashboardPage";
+// import { ToastContainer } from 'react-toastify';
+// import PendingOrdersPage from "./pages/admin/PendingOrdersPage";
+// import NotFound from "./pages/NotFound";
+// import ProfilePage from "./pages/ProfilePage";
+// import UserReservationPage from "./pages/UserReservationPage";
+import ProtectedRoute from "./components/ProtectedRoute";
+// import Homepage from "./pages/Homepage";
+import CommingSoonPage from "./pages/CommingSoonPage";
+import NotFoundPage from "./pages/NotFoundPage";
+// import HomePage from "./pages/client/HomePage";
+// import AdminPage from "./pages/admin/AdminPage";
+import Success from "./components/client/Success";
+import Cancel from "./components/client/Cancel";
+import { ToastContainer } from "react-toastify";
+import Dashboard from "./components/client/Dashboard";
+// import Report from "./pages/client/Report";
+import Vitals from "./pages/client/Vitals";
+import AISummary from "./pages/client/AISummary";
+import Timeline from "./pages/client/TimelinePage";
+import ReportForm from "./components/client/Reportform";
+// import Dashboard from "./components/client/Dashboard";
+// import UserOrderPage from "./pages/UserOrderPage";
+// import FoodOrdersPage from "./pages/admin/FoodOrdersPage";
+// import Success from "./components/Success";
+// import Cancel from "./components/Cancel";
+// import ReservationListPage from "./pages/admin/ReservationListPage";
+
+function App() {
+
+
+
+  // useEffect(() => {
+
+  //   AOS.init({
+  //     easing: "ease-out-back",
+  //     duration: 1200,
+  //     delay: 100,
+  //     mirror: true,
+  //     anchorPlacement: "bottom-bottom",
+  //     offset: 160,
+
+  //   });
+
+    
+  //   AOS.refresh()
+  // }, []);
+
+   
+
+  return (
+    <>
+    {/* <AuthProvider> */}
+      <Router>
+        <Routes>
+          <Route path="/dashboard" element=
+          {
+             <ProtectedRoute> <Dashboard /></ProtectedRoute>}
+             />
+          {/* <Route path="/menupage" element={<ProtectedRoute><MenuPage /></ProtectedRoute>} /> */}
+          {/* <Route path="/aboutpage" element={<Aboutpage />} /> */}
+          {/* <Route path="/reservationpage" element={ <ProtectedRoute><ReservationPage /></ProtectedRoute> } /> */}
+          <Route path="/" element={<Loginpage />} />
+          
+          <Route path="/signuppage" element={<Signuppage />} />
+          <Route path="*" element={<NotFoundPage />} />
+          {/* <Route path="/profilepage" element={<ProfilePage />} /> */}
+          {/* <Route path="/contactpage" element={<ComingSoon />} /> */}
+          {/* <Route path="/blogpage" element={<ComingSoon />} /> */}
+          <Route path="/success" element={<Success />} />
+          <Route path="/cancel" element={<Cancel />} />
+          <Route path="/report" element={<ReportForm />} />
+          <Route path="/vitals" element={<Vitals />} />
+          <Route path="/aisummary" element={<AISummary />} />
+          <Route path="/timelinepage" element={<Timeline />} />
+
+
+
+
+
+          {/* <Route path="/user-reservation-page" element={<ProtectedRoute><UserReservationPage /></ProtectedRoute>} /> */}
+          {/* <Route path="/userorderpage" element={<ProtectedRoute><UserOrderPage /></ProtectedRoute>} /> */}
+
+
+          {/* <Route path="/adminpage" element={<AdminPage />}>
+          <Route path="reservationlistpage" element={<ReservationListPage />} />
+        </Route> */}
+
+          {/* <Route path="/adminpage" element={<AdminPage />}> */}
+            {/* <Route index element={<DashboardPage />} /> */}
+            {/* <Route path="reservationlistpage" element={<ReservationListPage />} /> */}
+            {/* <Route path="pending_reservation" element={<PendingOrdersPage />} /> */}
+            {/* <Route path="food-orders" element={<FoodOrdersPage />} /> */}
+
+            <Route path="coming-soon" element={<CommingSoonPage />} />
+
+
+
+          {/* </Route> */}
+
+
+
+
+        </Routes>
+       
+    <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+        />
+      </Router>
+      {/* </AuthProvider> */}
+    </>
+  );
+}
+
+export default App;
