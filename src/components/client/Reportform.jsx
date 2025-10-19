@@ -5,7 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
 import { assets } from "../../assets/images/assets";
 import Navbar from "./Navbar";
-import api from "../../api";
+// import api from "../../api";
 // import api from "../api.js";
 
 
@@ -16,7 +16,7 @@ export default function ReportForm() {
   const [date, setDate] = useState(new Date());
   const [time, setTime] = useState("");
   const [loading, setLoading] = useState(false);
-  // const api = import.meta.env.VITE_API_URL;
+  const api = import.meta.env.VITE_API_URL;
 
   const navigate = useNavigate();
 
